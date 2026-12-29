@@ -2,13 +2,13 @@
 output: github_document
 ---
 
-# Como priorizar clientes para uma campanha de retenção?
+# Seleção de clientes para uma campanha de retenção
 
-## 1. O que conta como cancelamento?
+## Definição de cancelamento
 
 Cada linha representa um cliente. A variável `Attrition_Flag` identifica quem cancelou (`Attrited Customer`, código 1) e quem permaneceu (`Existing Customer`, código 0). A divisão aleatória estratificada reserva cerca de 20% de cada classe para teste. Ordenar os registros por identificador antes do sorteio torna a divisão independente da ordem do CSV.
 
-## 2. Por que comparar com uma regra simples?
+## Perfil dos clientes no treino
 
 | Mediana no treino | Permaneceram | Cancelaram |
 | --- | ---: | ---: |
@@ -18,13 +18,13 @@ Cada linha representa um cliente. A variável `Attrition_Flag` identifica quem c
 
 O grupo que cancelou fez menos transações. Isso sugere uma regra que a equipe poderia aplicar em uma planilha, ordenando os clientes do menor para o maior número de transações. A diferença entre medianas não garante que os clientes com os menores valores sejam os que cancelaram.
 
-## 3. O que o modelo acrescenta?
+## Variáveis da regressão logística
 
 A regressão logística combina a quantidade e o valor das transações, as razões entre o quarto e o primeiro trimestre para essas duas medidas, o número de produtos, os meses inativos, os contatos e o saldo rotativo. A transformação `log1p(x)` reduz a influência da escala de valores monetários altos e aceita zero.
 
 A fila é ordenada da maior para a menor probabilidade estimada. A capacidade define quantos nomes entram na lista. Empates são resolvidos pelo identificador em ordem crescente. Essa escolha pode mudar o resultado da regra simples quando muitos clientes têm a mesma contagem.
 
-## 4. O que aconteceu com os 202 primeiros?
+## Os primeiros 202 clientes da lista
 
 | Resultado no teste | Menos transações | Regressão logística |
 | --- | ---: | ---: |
@@ -38,7 +38,7 @@ A fila é ordenada da maior para a menor probabilidade estimada. A capacidade de
 - **Lift** compara a concentração de cancelamentos na lista com a taxa geral de 326 em 2.026. A lista do modelo concentrou 5,2 vezes a taxa geral.
 - **AUC** resume a ordenação da carteira inteira. Em um par formado por um cliente de cada classe, o modelo atribuiu risco maior ao que cancelou em cerca de 94% das comparações, contando empates pela metade.
 
-## 5. Como testar a decisão na prática?
+## Validação em uma campanha
 
 Primeiro, fixar uma data de corte, calcular os indicadores com o histórico disponível nessa data e observar os cancelamentos no período seguinte. Depois, sortear clientes de alto risco entre oferta e controle. A diferença de cancelamento entre esses grupos ajudaria a estimar o efeito da campanha. A base atual não permite medir esse efeito.
 

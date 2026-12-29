@@ -1,12 +1,12 @@
 # Churn de cartão de crédito em R
 
-**Se a equipe puder contatar 10% da carteira, por quem começar?**
+Simulei uma campanha de retenção em que a equipe só poderia entrar em contato com 10% dos clientes. Comparei duas maneiras de montar a lista. Na primeira, dei prioridade a quem fez menos transações. Na segunda, usei o risco de cancelamento estimado por uma regressão logística.
 
-Em um teste com 2.026 clientes, a regressão logística colocou **169 dos 326 clientes que cancelaram** nas primeiras 202 posições. Ordenar a carteira apenas pelo menor número de transações colocou 57 nessa mesma faixa. Para a mesma quantidade de contatos, o modelo identificou 112 cancelamentos históricos a mais.
+Dos 2.026 clientes do teste, 326 haviam cancelado o cartão. Com espaço para 202 nomes, a lista do modelo incluiu 169 desses clientes. A regra baseada apenas no número de transações incluiu 57.
 
 [Análise detalhada](01_EDA_churn.md) · [Código em R](churn.R) · [Relatório reproduzível](01_EDA_churn.Rmd)
 
-## O efeito de ampliar a lista
+## Resultados por tamanho da lista
 
 | Capacidade simulada | Clientes na lista | Cancelamentos na lista | Precisão | Cobertura dos cancelamentos |
 | --- | ---: | ---: | ---: | ---: |
@@ -16,7 +16,7 @@ Em um teste com 2.026 clientes, a regressão logística colocou **169 dos 326 cl
 
 Ao passar de 202 para 405 contatos, a equipe alcançaria mais 90 clientes com registro de cancelamento. Para decidir se esses 203 contatos adicionais compensam, seria preciso conhecer o custo da abordagem e medir o efeito da oferta de retenção.
 
-## Como a análise foi feita
+## Treino e teste
 
 - Separei 8.101 clientes para treino e 2.026 para teste, preservando a proporção de cancelamentos em cada grupo.
 - Usei oito indicadores de comportamento e relacionamento. Excluí o identificador como preditor e as duas colunas com saídas de outro classificador, que poderiam revelar o alvo.

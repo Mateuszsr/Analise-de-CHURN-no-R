@@ -4,14 +4,14 @@ stopifnot(nrow(d) > 0, !anyNA(d$CLIENTNUM), !anyDuplicated(d$CLIENTNUM),
           all(d$Attrition_Flag %in% c("Existing Customer", "Attrited Customer")))
 d$churn <- as.integer(d$Attrition_Flag == "Attrited Customer")
 
-# Lista explícita para excluir o identificador e as saídas do Naive Bayes.
+# O ID e as previsões do Naive Bayes ficam fora do modelo.
 formula_churn <- churn ~ Total_Trans_Ct + Total_Ct_Chng_Q4_Q1 +
   Total_Relationship_Count + Months_Inactive_12_mon + Contacts_Count_12_mon +
   log1p(Total_Revolving_Bal) + log1p(Total_Trans_Amt) + Total_Amt_Chng_Q4_Q1
 stopifnot(all(is.finite(model.matrix(formula_churn, d))), 
           all(complete.cases(d[all.vars(formula_churn)])), length(unique(d$churn)) == 2)
 
-# Ordenação estável e divisão estratificada por classe.
+# Ordenar antes do sorteio mantém a divisão se o CSV mudar de ordem.
 d <- d[order(d$CLIENTNUM), ]
 set.seed(42)
 indices <- unlist(lapply(split(seq_len(nrow(d)), d$churn),
