@@ -16,6 +16,19 @@ Dos 2.026 clientes do teste, 326 haviam cancelado o cartão. Com espaço para 20
 
 Ao passar de 202 para 405 contatos, a equipe alcançaria mais 90 clientes com registro de cancelamento. Para decidir se esses 203 contatos adicionais compensam, seria preciso conhecer o custo da abordagem e medir o efeito da oferta de retenção.
 
+### Quem entrou na lista de 202 clientes
+
+| Decisão do modelo | Cancelaram | Permaneceram |
+| --- | ---: | ---: |
+| Entraram na lista | 169 | 33 |
+| Ficaram de fora | 157 | 1.667 |
+
+A equipe teria de contatar 33 clientes que permaneceram para alcançar os 169 que cancelaram. Outros 157 cancelamentos ficariam fora da lista.
+
+![Curvas ROC dos dois métodos e distribuição dos riscos estimados para os 2.026 clientes do teste](figuras/teste.png)
+
+À esquerda, a curva ROC compara as duas formas de ordenar a carteira. À direita, as barras agrupam as estimativas do modelo em intervalos de dez pontos percentuais. A maior parte dos clientes que permaneceram ficou na primeira faixa.
+
 ## Treino e teste
 
 - Separei 8.101 clientes para treino e 2.026 para teste, preservando a proporção de cancelamentos em cada grupo.
